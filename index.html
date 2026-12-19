@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SigilIC: how we got from a ₹12 SIM card to a 0.84 mm² chip</title>
+<style>
+  :root {
+    --bg: #fbfaf7; --fg: #1d1d1b; --muted: #66645e; --rule: #dedbd2;
+    --accent: #9a3b1e; --card: #f2efe8; --est: #7a5a00; --est-bg: #fdf3d0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161614; --fg: #e9e6df; --muted: #a09d94; --rule: #34332f;
+      --accent: #e58a66; --card: #201f1c; --est: #f0cf6a; --est-bg: #3a3212;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 18px/1.65 Georgia, "Iowan Old Style", "Times New Roman", serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 22px 96px; }
+  h1, h2, h3, .kicker, .meta, table, .step-label, nav, .box {
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  .kicker { color: var(--accent); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+  h1 { font-size: 38px; line-height: 1.15; margin: 10px 0 14px; letter-spacing: -.01em; }
+  .dek { font-size: 21px; color: var(--muted); margin: 0 0 18px; }
+  .meta { font-size: 14px; color: var(--muted); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 10px 0; }
+  h2 { font-size: 26px; line-height: 1.25; margin: 56px 0 8px; }
+  h3 { font-size: 18px; margin: 30px 0 6px; }
+  .step-label { font-size: 13px; color: var(--accent); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-top: 56px; }
+  .step-label + h2 { margin-top: 4px; }
+  p { margin: 14px 0; }
+  a { color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 18px 0; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .scroll { overflow-x: auto; }
+  .box { background: var(--card); border-left: 3px solid var(--accent); padding: 14px 18px; margin: 22px 0; font-size: 16px; line-height: 1.55; }
+  .box strong { display: block; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .est { background: var(--est-bg); color: var(--est); font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 3px; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+  nav ol { padding-left: 20px; font-size: 15px; color: var(--muted); }
+  nav a { text-decoration: none; }
+  .timeline { list-style: none; padding: 0; margin: 20px 0; border-left: 2px solid var(--rule); }
+  .timeline li { padding: 0 0 16px 18px; position: relative; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.5; }
+  .timeline li::before { content: ""; position: absolute; left: -6px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .timeline b { display: block; }
+  footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--rule); font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 14px; color: var(--muted); }
+  footer li { margin: 3px 0; }
+</style>
+</head>
+<body>
+<main>
+
+<div class="kicker">SigilIC planning memo</div>
+<h1>How we got from a ₹12 SIM card to a 0.84 mm² chip</h1>
+<p class="dek">A record of the first planning session for an Indian SIM card chip: what we asked, what we found, and why each choice was made in the order it was.</p>
+<div class="meta">19 December 2026 · Planning stage, nothing designed yet · Exchange rate assumed ₹90 = US$1</div>
+
+<div class="box"><strong>Read this first</strong>
+Many numbers in this memo are estimates, marked <span class="est">est.</span> We found no published price for SIM chips or for what private operators pay for cards, and no foundry data for area. The reasoning holds only as far as those estimates do. The last section lists what has to be verified.</div>
+
+<nav>
+<ol>
+  <li><a href="#s0">The chain of decisions at a glance</a></li>
+  <li><a href="#s1">Start from the price, not the chip</a></li>
+  <li><a href="#s2">The market is big in units and small in rupees</a></li>
+  <li><a href="#s3">What the price forces on the silicon</a></li>
+  <li><a href="#s4">Choosing the product tier</a></li>
+  <li><a href="#s5">Why the budget lands on 55 nm</a></li>
+  <li><a href="#s6">The objection: why not 180 or 130 nm?</a></li>
+  <li><a href="#s7">The second objection: nobody will sell us a PDK</a></li>
+  <li><a href="#s8">Who actually provides the flash, and who can get us in</a></li>
+  <li><a href="#s9">Where things stand</a></li>
+</ol>
+</nav>
+
+<h2 id="s0">The chain of decisions at a glance</h2>
+<ul class="timeline">
+  <li><b>1. Price point: about ₹6 per die</b>Derived backwards from what a SIM card costs an Indian operator.</li>
+  <li><b>2. Silicon budget: about 0.84 mm²</b>What ₹6 buys after margin, test and scribe lanes.</li>
+  <li><b>3. Tier: Java Card 5G SIM</b>Chosen over a cheaper native SIM and a larger eSIM chip.</li>
+  <li><b>4. Process: 55 nm embedded flash</b>The only node where the chosen tier fits the budget.</li>
+  <li><b>5. Older nodes rejected for production</b>Cheaper wafers, but three to four times the cost per die.</li>
+  <li><b>6. Access through an intermediary</b>A first-time chip maker reaches 55 nm via a turnkey house, at a cost to margin.</li>
+  <li><b>7. Working route: Faraday on UMC</b>The only turnkey route with embedded flash we could confirm.</li>
+</ul>
+
+<div class="step-label">Step 1</div>
+<h2 id="s1">Start from the price, not the chip</h2>
+<p>The brief was to begin with requirements and, in parallel, find the price at which the chip makes sense. A SIM chip is a commodity sold into a card that operators hand out free, so the price was treated as the first requirement and everything else as a consequence of it.</p>
+<p>Private operators do not publish what they pay. The only public figures are BSNL tenders from 2026.</p>
+<div class="scroll"><table>
+<tr><th>Tender</th><th class="num">Value</th><th class="num">Per card</th></tr>
+<tr><td>BSNL Rajasthan, 4 lakh 128K 5G-ready USIM</td><td class="num">₹94,16,400</td><td class="num">₹23.5</td></tr>
+<tr><td>BSNL Uttarakhand, 50,000 5G USIM</td><td class="num">₹7,48,850</td><td class="num">₹15.0</td></tr>
+</table></div>
+<p>Those are the buyer's estimates for small lots, probably including GST, so they overstate what a large buyer pays. We assumed Jio, Airtel and Vi pay <b>₹10 to ₹14 per card</b> before tax <span class="est">est.</span></p>
+<p>Next, the card was split into its parts.</p>
+<div class="scroll"><table>
+<tr><th>Part of a ₹12 card</th><th class="num">₹</th></tr>
+<tr><td>Chip, as a die on a wafer</td><td class="num">4.5 to 6.0</td></tr>
+<tr><td>Module: contact tape, bonding, encapsulation</td><td class="num">1.5 to 2.0</td></tr>
+<tr><td>Card body, printing, embedding</td><td class="num">1.5 to 2.0</td></tr>
+<tr><td>OS licence, keys, personalisation</td><td class="num">1.0 to 1.5</td></tr>
+<tr><td>Logistics, card maker margin</td><td class="num">1.5 to 2.5</td></tr>
+</table></div>
+<p>All of that split is estimated. It gives the chip about 40% to 50% of the card.</p>
+<div class="box"><strong>Decision</strong>
+Target ₹6 per die, about $0.07. Floor about ₹4 to ₹5, where Chinese suppliers are believed to sell. Ceiling about ₹9, reachable only if buyers pay a premium for a trusted source.</div>
+<p>Supporting evidence that the price really is this low: Samsung left the SIM chip market in 2020; China's Tongxin ships over a billion SIM chips a year at a smart-card gross margin that averaged about 26% from 2017 to 2021; and blank programmable SIM cards are listed at $0.10 each, card included.</p>
+
+<div class="step-label">Step 2</div>
+<h2 id="s2">The market is big in units and small in rupees</h2>
+<p>India has about 1.2 billion mobile subscriptions. Monthly churn runs from 1.8% at Jio to around 2.9% at the high end, and about 16 million numbers are ported a month. From that we estimated <b>350 to 450 million physical SIMs a year</b> <span class="est">est.</span>, roughly a tenth of the 3.5 billion shipped worldwide in 2025.</p>
+<div class="scroll"><table>
+<tr><th>Share of India</th><th class="num">Dies a year</th><th class="num">Revenue at ₹6</th><th class="num">Gross profit at 30%</th></tr>
+<tr><td>Whole market</td><td class="num">400 million</td><td class="num">₹240 crore</td><td class="num">₹72 crore</td></tr>
+<tr><td>25%</td><td class="num">100 million</td><td class="num">₹60 crore</td><td class="num">₹18 crore</td></tr>
+<tr><td>10%</td><td class="num">40 million</td><td class="num">₹24 crore</td><td class="num">₹7 crore</td></tr>
+</table></div>
+<p>Developing a certified secure microcontroller costs perhaps ₹70 to ₹135 crore <span class="est">est.</span> At a quarter of the market that is four to seven years of gross profit. A SIM-only, India-only business is thin.</p>
+<p>The case therefore rests on four things outside the chip itself:</p>
+<ul>
+  <li><b>Trusted-source pressure.</b> In April 2025 the national cybersecurity coordinator found Chinese-origin chips in Indian SIMs and the government considered replacing older cards. The Telecommunications Act 2023 requires trusted sources. We found no final mandate.</li>
+  <li><b>Design incentives</b> under the Design Linked Incentive scheme and the Semicon 2.0 design pillar.</li>
+  <li><b>Adjacent products</b> from the same platform: eSIM, payment cards, identity documents, IoT security chips.</li>
+  <li><b>Export.</b></li>
+</ul>
+<p>Physical SIM volume is flat to falling as eSIM grows (605 million eSIMs shipped in 2025, up 18%), so the platform should be able to stretch to eSIM later.</p>
+
+<div class="step-label">Step 3</div>
+<h2 id="s3">What the price forces on the silicon</h2>
+<p>Working down from $0.07:</p>
+<div class="scroll"><table>
+<tr><th>Item</th><th class="num">Per die</th></tr>
+<tr><td>Selling price</td><td class="num">$0.070</td></tr>
+<tr><td>Gross margin, 30% to 35%</td><td class="num">about $0.022</td></tr>
+<tr><td>Wafer test, thinning, sawing</td><td class="num">about $0.006</td></tr>
+<tr><td>Left for silicon</td><td class="num">about $0.040</td></tr>
+</table></div>
+<p>At an estimated $2,800 for a 300 mm embedded-flash wafer, $0.040 means about 70,000 good dies per wafer. That is a die of about 0.95 mm² including the saw lanes, or <b>0.84 mm² of usable silicon</b>. This one number drives everything after it.</p>
+
+<div class="step-label">Step 4</div>
+<h2 id="s4">Choosing the product tier</h2>
+<p>Three kinds of chip were on the table.</p>
+<div class="scroll"><table>
+<tr><th>Tier</th><th>For</th><th>Against</th></tr>
+<tr><td>Native-OS SIM, small memory</td><td>Cheapest and smallest</td><td>Cannot do 5G identity concealment on the card; a shrinking segment</td></tr>
+<tr><td><b>Java Card 5G SIM</b></td><td>What Indian tenders ask for today; India is the largest market for 5G SIMs</td><td>Needs more memory and an elliptic-curve engine</td></tr>
+<tr><td>eSIM-capable chip</td><td>Higher price, growing market</td><td>Much more memory, a heavier certification, a harder first product</td></tr>
+</table></div>
+<div class="box"><strong>Decision</strong>
+Java Card 5G SIM. It matches current demand and sets a platform that can grow toward eSIM.</div>
+<p>That fixed the functional baseline: the standard SIM electrical interface; USIM and ISIM applications; Milenage and TUAK authentication; on-card concealment of the subscriber identity for 5G; over-the-air management; Java Card with GlobalPlatform; and hardware security to Common Criteria EAL5+.</p>
+
+<div class="step-label">Step 5</div>
+<h2 id="s5">Why the budget lands on 55 nm</h2>
+<p>With the tier fixed, memory could be sized. The operating system needs an estimated 220 to 270 KB, and operators ask for 128 KB of their own space. That gives <b>384 KB of flash</b> and 16 KB of RAM.</p>
+<p>The area budget on 55 nm embedded flash, all estimated:</p>
+<div class="scroll"><table>
+<tr><th>Block</th><th class="num">mm²</th></tr>
+<tr><td>Flash, 384 KB</td><td class="num">0.28</td></tr>
+<tr><td>Digital logic, about 150,000 gates</td><td class="num">0.25</td></tr>
+<tr><td>RAM, 16 KB</td><td class="num">0.08</td></tr>
+<tr><td>Analog and sensors</td><td class="num">0.08</td></tr>
+<tr><td>Pads, ESD, seal ring</td><td class="num">0.06</td></tr>
+<tr><td>Shield routing and margin</td><td class="num">0.08</td></tr>
+<tr><td><b>Total</b></td><td class="num"><b>0.83</b></td></tr>
+<tr><td>Budget</td><td class="num">0.84</td></tr>
+</table></div>
+<p>It fits with no slack, and only after three choices:</p>
+<ul>
+  <li>3DES, SHA-256 and Keccak run in software. AES stays in hardware.</li>
+  <li>The elliptic-curve accelerator stays in hardware. Concealing the 5G identity needs two curve operations, which would take several hundred milliseconds each in software.</li>
+  <li>The OS must be compact. A general-purpose OS above 300 KB breaks the budget.</li>
+</ul>
+<div class="box"><strong>Decision</strong>
+55 nm embedded flash on 300 mm wafers is the working baseline. 40 nm stays open as a way to recover slack.</div>
+
+<div class="step-label">Step 6</div>
+<h2 id="s6">The objection: why not 180 or 130 nm?</h2>
+<p>The question was fair: older wafers are much cheaper, so an older node might relieve the price pressure. We ran the numbers.</p>
+<div class="scroll"><table>
+<tr><th>Node</th><th class="num">Wafer</th><th class="num">Cost per mm²</th><th class="num">Die area</th><th class="num">Silicon per die</th></tr>
+<tr><td>180 nm, 200 mm</td><td class="num">about $800</td><td class="num">$0.027</td><td class="num">about 5.6 mm²</td><td class="num">about $0.15</td></tr>
+<tr><td>130 nm, 200 mm</td><td class="num">about $1,100</td><td class="num">$0.037</td><td class="num">about 3.0 mm²</td><td class="num">about $0.11</td></tr>
+<tr><td>55 nm, 300 mm</td><td class="num">about $2,800</td><td class="num">$0.042</td><td class="num">about 0.95 mm²</td><td class="num">about $0.040</td></tr>
+</table></div>
+<p>Cost per square millimetre falls by about a third going back to 180 nm. But flash, logic and RAM each grow about eight times. Only the pads and analog stay the same size, and they are a small part of the die. The result is three to four times the cost per die.</p>
+<p>Older nodes do save on masks: perhaps $100,000 to $150,000 at 180 nm against $600,000 to $1 million at 55 nm. That saving is used up after about 7 to 10 million dies, a few weeks of production.</p>
+<div class="box"><strong>Decision</strong>
+No older node for production. A 180 nm or 130 nm shuttle run remains useful as a proving chip for the processor, the elliptic-curve engine and the side-channel defences.</div>
+
+<div class="step-label">Step 7</div>
+<h2 id="s7">The second objection: nobody will sell us a PDK</h2>
+<p>The next concern was practical. Process design kits are expensive, and large foundries do not take on first-time chip makers.</p>
+<p>Two parts of that needed separating. The design kit itself is normally free under a confidentiality agreement; the real costs are design tools, masks and the embedded flash licence. And while foundries do turn small newcomers away, they rarely refuse a known intermediary bringing the same design.</p>
+<p>So the access problem does not change the node. It changes the route, and the margin.</p>
+<div class="scroll"><table>
+<tr><th>Route in</th><th>Good for</th></tr>
+<tr><td>Turnkey ASIC house holding the foundry account and flash licence</td><td>Production</td></tr>
+<tr><td>Shuttle aggregators</td><td>Prototypes</td></tr>
+<tr><td>India's design incentive scheme and its ChipIN centre</td><td>Tools, IP, access to the 180 nm line at SCL Mohali</td></tr>
+<tr><td>An Indian partner with an existing foundry account</td><td>Fronting the relationship</td></tr>
+</table></div>
+<p>An intermediary adds an estimated 15% to 30% to the wafer price. Die cost moves from about $0.040 to about $0.048. At ₹6 the margin falls from about 32% to about 20%, or the price rises to about ₹7.</p>
+<div class="box"><strong>Decision</strong>
+Plan in two stages. First a proving chip on an accessible 180 nm line. Then the product on 55 nm through a turnkey house. The cost is roughly a year and a second tape-out.</div>
+
+<div class="step-label">Step 8</div>
+<h2 id="s8">Who actually provides the flash, and who can get us in</h2>
+<p>Outside China, two companies license embedded flash at this node.</p>
+<div class="scroll"><table>
+<tr><th>Provider</th><th>Technology</th><th>Available at</th></tr>
+<tr><td>SST, a Microchip subsidiary</td><td>SuperFlash</td><td>UMC 55 and 40 nm; GlobalFoundries 55, 40 and 28 nm</td></tr>
+<tr><td>Infineon, formerly Cypress</td><td>SONOS</td><td>UMC 65, 55 and 40 nm</td></tr>
+</table></div>
+<p>They license the foundry, not the chip designer. We would receive the flash as a ready block from the foundry or the turnkey house, with the royalty inside the price. SONOS adds 3 to 4 mask layers against 11 to 12 for rival flash, which should make its wafers cheaper.</p>
+<p>China's Hua Hong Grace has its own 55 nm flash in volume and is probably where today's cheapest SIM chips are made. The trusted-source argument rules it out.</p>
+<div class="scroll"><table>
+<tr><th>Route</th><th>What we could confirm</th></tr>
+<tr><td><b>Faraday</b>, a UMC affiliate</td><td>A 55 nm embedded-flash ASIC offering (2016) and a 40 nm SONOS turnkey service covering wafers, packaging and test (2023)</td></tr>
+<tr><td>Europractice shuttles</td><td>GlobalFoundries 55 nm runs four times in 2027; flash option and eligibility for an Indian company unconfirmed</td></tr>
+<tr><td>Presto Engineering</td><td>Secure wafer test and key loading on audited sites; a back-end partner only</td></tr>
+<tr><td>GUC, Alchip (TSMC)</td><td>Nothing found on embedded flash</td></tr>
+<tr><td>MosChip, Tessolve, Cyient</td><td>Indian turnkey services; no evidence of embedded-flash work</td></tr>
+</table></div>
+<div class="box"><strong>Decision</strong>
+Faraday on UMC is the working baseline. Quote SuperFlash against SONOS, and 55 nm against 40 nm.</div>
+<h3>Three findings that changed earlier assumptions</h3>
+<ul>
+  <li><b>Tata's Dholera fab is not a near-term option.</b> Reports from July 2026 say it starts mostly on 90 nm with commercial production in mid-2028. We found nothing on embedded flash there.</li>
+  <li><b>Flash endurance is lower than assumed.</b> SuperFlash at UMC 55 nm is rated at 100,000 write cycles. We had assumed operators ask for 500,000. The OS usually closes that gap by spreading writes, but it needs checking against a real tender.</li>
+  <li><b>The fab's security audit is unconfirmed.</b> EAL5+ needs the fab site itself to be certified. We did not confirm which UMC fabs are.</li>
+</ul>
+
+<h2 id="s9">Where things stand</h2>
+<div class="scroll"><table>
+<tr><th>Settled for now</th><th>Value</th></tr>
+<tr><td>Target price</td><td>₹6 per die, ₹7 if bought through an intermediary at full margin</td></tr>
+<tr><td>Product</td><td>Java Card 5G SIM</td></tr>
+<tr><td>Silicon budget</td><td>0.84 mm²</td></tr>
+<tr><td>Memory</td><td>384 KB flash, 16 KB RAM</td></tr>
+<tr><td>Process</td><td>55 nm embedded flash, 40 nm as an alternative</td></tr>
+<tr><td>Access</td><td>Faraday on UMC, after a 180 nm proving chip</td></tr>
+</table></div>
+<h3>Still open</h3>
+<ul>
+  <li>Compete on trusted-source status at a premium, or match Chinese prices.</li>
+  <li>Build, license or partner for the operating system. The chip cannot be sold without a certified one.</li>
+  <li>Processor core: a small RISC-V core fits the gate budget; hardening and certification are the real cost.</li>
+  <li>Whether to drop 5 V support to save area.</li>
+</ul>
+<h3>To verify before any commitment</h3>
+<ol>
+  <li>Real chip prices, from quotes by two or three Indian card makers.</li>
+  <li>What private operators pay per card, and their yearly volumes.</li>
+  <li>A quote from Faraday and UMC: flash block sizes, wafer price by volume, minimum order, and the fab's security certificate.</li>
+  <li>The current state of the trusted-source policy for SIMs.</li>
+  <li>A BSNL tender's technical specification, for endurance and memory wording.</li>
+</ol>
+
+<footer>
+<p><b>Working documents in this repository</b></p>
+<ul>
+  <li><a href="01-price-point-and-requirements.md">01 · Price point and requirements baseline</a></li>
+  <li><a href="02-chip-budgets.md">02 · Memory, area and block budgets</a></li>
+  <li><a href="03-flash-ip-and-foundry-access.md">03 · Embedded flash IP and foundry access</a></li>
+</ul>
+<p>Sources for every cited figure are listed at the end of documents 01 and 03. Figures marked as estimates come from general industry knowledge and have no source.</p>
+</footer>
+
+</main>
+</body>
+</html>
