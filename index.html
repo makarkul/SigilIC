@@ -54,6 +54,9 @@ td.num{font-family:var(--mono)}
 .box.note{border-color:var(--line);background:var(--tint);font-size:13.5px;font-weight:400;margin:0}
 .box.note strong{color:var(--muted)}
 .est{font:500 11px var(--mono);color:#7a4b00;background:#fdf0cc;padding:1px 6px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.refs{font-size:13px;columns:2;column-gap:40px}.refs li{break-inside:avoid}
+@media (max-width:820px){.refs{columns:1}}
+td a,th a{text-underline-offset:2px}
 footer{margin-top:64px;padding-top:20px;border-top:2px solid var(--ink);font-size:13px;color:var(--muted)}
 footer b{font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
 @media (max-width:820px){.wrap{padding:32px 20px 64px}h1{font-size:28px}.stats{grid-template-columns:1fr}.stats div{border-right:0;border-bottom:1px solid var(--line)}.stats div:last-child{border-bottom:0}.cols{gap:32px}}
@@ -89,6 +92,7 @@ Many numbers in this memo are estimates, marked <span class="est">est.</span> We
 <a href="#s7"><span>07</span>Access through an intermediary</a>
 <a href="#s8"><span>08</span>Route: Faraday on UMC</a>
 <a href="#s9"><span>→</span>Where things stand</a>
+<a href="#refs"><span>→</span>References</a>
 </nav>
 </aside>
 
@@ -99,8 +103,8 @@ Many numbers in this memo are estimates, marked <span class="est">est.</span> We
 <p>Private operators do not publish what they pay. The only public figures are BSNL tenders from 2026.</p>
 <div class="scroll"><table>
 <tr><th>Tender</th><th class="num">Value</th><th class="num">Per card</th></tr>
-<tr><td>BSNL Rajasthan, 4 lakh 128K 5G-ready USIM</td><td class="num">₹94,16,400</td><td class="num">₹23.5</td></tr>
-<tr><td>BSNL Uttarakhand, 50,000 5G USIM</td><td class="num">₹7,48,850</td><td class="num">₹15.0</td></tr>
+<tr><td><a href="https://www.publicservicesmap.in/tenders/supply-of-4-0-lakh-128k-re-pluggable-2ff-3ff-4ff--et-2026-bsnl-274054-1" target="_blank" rel="noopener">BSNL Rajasthan, 4 lakh 128K 5G-ready USIM</a></td><td class="num">₹94,16,400</td><td class="num">₹23.5</td></tr>
+<tr><td><a href="https://www.publicservicesmap.in/tenders/limited-tender-for-procurement-of-50-thousand-5g--et-2026-bsnl-272825-1" target="_blank" rel="noopener">BSNL Uttarakhand, 50,000 5G USIM</a></td><td class="num">₹7,48,850</td><td class="num">₹15.0</td></tr>
 </table></div>
 <p>Those are the buyer's estimates for small lots, probably including GST, so they overstate what a large buyer pays. We assumed Jio, Airtel and Vi pay <b>₹10 to ₹14 per card</b> before tax <span class="est">est.</span></p>
 <p>Next, the card was split into its parts.</p>
@@ -115,11 +119,11 @@ Many numbers in this memo are estimates, marked <span class="est">est.</span> We
 <p>All of that split is estimated. It gives the chip about 40% to 50% of the card.</p>
 <div class="box"><strong>Decision</strong>
 Target ₹6 per die, about $0.07. Floor about ₹4 to ₹5, where Chinese suppliers are believed to sell. Ceiling about ₹9, reachable only if buyers pay a premium for a trusted source.</div>
-<p>Supporting evidence that the price really is this low: Samsung left the SIM chip market in 2020; China's Tongxin ships over a billion SIM chips a year at a smart-card gross margin that averaged about 26% from 2017 to 2021; and blank programmable SIM cards are listed at $0.10 each, card included.</p>
+<p>Supporting evidence that the price really is this low: Samsung left the SIM chip market in 2020; China's Tongxin ships over a billion SIM chips a year at a smart-card gross margin that <a href="https://pdf.dfcfw.com/pdf/H3_AP202206131571847089_1.pdf" target="_blank" rel="noopener">averaged about 26% from 2017 to 2021</a>; and blank programmable SIM cards are <a href="https://www.made-in-china.com/price/usim-card-price.html" target="_blank" rel="noopener">listed at $0.10 each</a>, card included.</p>
 
 <div class="step-label">Step 02</div>
 <h2 id="s2">The market is big in units and small in rupees</h2>
-<p>India has about 1.2 billion mobile subscriptions. Monthly churn runs from 1.8% at Jio to around 2.9% at the high end, and about 16 million numbers are ported a month. From that we estimated <b>350 to 450 million physical SIMs a year</b> <span class="est">est.</span>, roughly a tenth of the 3.5 billion shipped worldwide in 2025.</p>
+<p>India has <a href="https://trai.gov.in/sites/default/files/2025-12/English%20Press%20Release%20of%20Telecom%20Subscription%20Data-November-25_English-31.12.2025_1815-sd_0.pdf" target="_blank" rel="noopener">about 1.2 billion mobile subscriptions</a>. Monthly churn runs from 1.8% at Jio to around 2.9% at the high end, and <a href="https://telecomtalk.info/airtel-crosses-463million-wireless-subscribers-jio-trai/1004280/" target="_blank" rel="noopener">about 16 million numbers are ported a month</a>. From that we estimated <b>350 to 450 million physical SIMs a year</b> <span class="est">est.</span>, roughly a tenth of the <a href="https://iotbusinessnews.com/?p=54408" target="_blank" rel="noopener">3.5 billion shipped worldwide in 2025</a>.</p>
 <div class="scroll"><table>
 <tr><th>Share of India</th><th class="num">Dies a year</th><th class="num">Revenue at ₹6</th><th class="num">Gross profit at 30%</th></tr>
 <tr><td>Whole market</td><td class="num">400 million</td><td class="num">₹240 crore</td><td class="num">₹72 crore</td></tr>
@@ -129,12 +133,12 @@ Target ₹6 per die, about $0.07. Floor about ₹4 to ₹5, where Chinese suppli
 <p>Developing a certified secure microcontroller costs perhaps ₹70 to ₹135 crore <span class="est">est.</span> At a quarter of the market that is four to seven years of gross profit. A SIM-only, India-only business is thin.</p>
 <p>The case therefore rests on four things outside the chip itself:</p>
 <ul>
-  <li><b>Trusted-source pressure.</b> In April 2025 the national cybersecurity coordinator found Chinese-origin chips in Indian SIMs and the government considered replacing older cards. The Telecommunications Act 2023 requires trusted sources. We found no final mandate.</li>
-  <li><b>Design incentives</b> under the Design Linked Incentive scheme and the Semicon 2.0 design pillar.</li>
+  <li><b>Trusted-source pressure.</b> In April 2025 the national cybersecurity coordinator <a href="https://www.outlookbusiness.com/economy-and-policy/govt-plans-older-sim-replacement-to-tackle-chinese-chip-risks-mulls-techno-legal-issues" target="_blank" rel="noopener">found Chinese-origin chips in Indian SIMs</a> and the government considered replacing older cards. The Telecommunications Act 2023 requires trusted sources. We found no final mandate.</li>
+  <li><b>Design incentives</b> under the Design Linked Incentive scheme and the <a href="https://ddindia.co.in/2026/12/ashwini-vaishnaw-launches-design-pillar-under-semicon-2-0-to-boost-indigenous-chip-development/" target="_blank" rel="noopener">Semicon 2.0 design pillar</a>.</li>
   <li><b>Adjacent products</b> from the same platform: eSIM, payment cards, identity documents, IoT security chips.</li>
   <li><b>Export.</b></li>
 </ul>
-<p>Physical SIM volume is flat to falling as eSIM grows (605 million eSIMs shipped in 2025, up 18%), so the platform should be able to stretch to eSIM later.</p>
+<p>Physical SIM volume is flat to falling as eSIM grows (<a href="https://iotbusinessnews.com/?p=54408" target="_blank" rel="noopener">605 million eSIMs shipped in 2025, up 18%</a>), so the platform should be able to stretch to eSIM later.</p>
 
 <div class="step-label">Step 03</div>
 <h2 id="s3">What the price forces on the silicon</h2>
@@ -220,25 +224,25 @@ Plan in two stages. First a proving chip on an accessible 180 nm line. Then the 
 <p>Outside China, two companies license embedded flash at this node.</p>
 <div class="scroll"><table>
 <tr><th>Provider</th><th>Technology</th><th>Available at</th></tr>
-<tr><td>SST, a Microchip subsidiary</td><td>SuperFlash</td><td>UMC 55 and 40 nm; GlobalFoundries 55, 40 and 28 nm</td></tr>
-<tr><td>Infineon, formerly Cypress</td><td>SONOS</td><td>UMC 65, 55 and 40 nm</td></tr>
+<tr><td><a href="https://www.sst.com/press-releases/sst-qualified-55nm-embeddedsuperflash-memory-platform-and-40nm-license" target="_blank" rel="noopener">SST, a Microchip subsidiary</a></td><td>SuperFlash</td><td>UMC 55 and 40 nm; <a href="https://www.microchip.com/en-us/about/news-releases/corporate/globalfoundries-microchip-announce-microchips-28nm-superflash" target="_blank" rel="noopener">GlobalFoundries 55, 40 and 28 nm</a></td></tr>
+<tr><td><a href="https://infineon.com/cms/en/product/memories/embedded-flash-ip-solutions" target="_blank" rel="noopener">Infineon, formerly Cypress</a></td><td>SONOS</td><td>UMC 65, 55 and 40 nm</td></tr>
 </table></div>
-<p>They license the foundry, not the chip designer. We would receive the flash as a ready block from the foundry or the turnkey house, with the royalty inside the price. SONOS adds 3 to 4 mask layers against 11 to 12 for rival flash, which should make its wafers cheaper.</p>
-<p>China's Hua Hong Grace has its own 55 nm flash in volume and is probably where today's cheapest SIM chips are made. The trusted-source argument rules it out.</p>
+<p>They license the foundry, not the chip designer. We would receive the flash as a ready block from the foundry or the turnkey house, with the royalty inside the price. <a href="https://www.umc.com/en/News/press_release/Content/technology_related/20140714" target="_blank" rel="noopener">SONOS adds 3 to 4 mask layers against 11 to 12 for rival flash</a>, which should make its wafers cheaper.</p>
+<p>China's Hua Hong Grace <a href="https://mst-sg.com/news/55nm-mpw-shuttle-options/" target="_blank" rel="noopener">has its own 55 nm flash in volume</a> and is probably where today's cheapest SIM chips are made. The trusted-source argument rules it out.</p>
 <div class="scroll"><table>
 <tr><th>Route</th><th>What we could confirm</th></tr>
-<tr><td><b>Faraday</b>, a UMC affiliate</td><td>A 55 nm embedded-flash ASIC offering (2016) and a 40 nm SONOS turnkey service covering wafers, packaging and test (2023)</td></tr>
-<tr><td>Europractice shuttles</td><td>GlobalFoundries 55 nm runs four times in 2027; flash option and eligibility for an Indian company unconfirmed</td></tr>
-<tr><td>Presto Engineering</td><td>Secure wafer test and key loading on audited sites; a back-end partner only</td></tr>
+<tr><td><b>Faraday</b>, a UMC affiliate</td><td><a href="https://www.design-reuse.com/news/41101/faraday-55nm-eflash-based-asic.html" target="_blank" rel="noopener">A 55 nm embedded-flash ASIC offering (2016)</a> and <a href="https://design-reuse.com/news/54618/faraday-infineon-sonos-eflash-umc-40ulp.html" target="_blank" rel="noopener">a 40 nm SONOS turnkey service covering wafers, packaging and test (2023)</a></td></tr>
+<tr><td>Europractice shuttles</td><td><a href="https://europractice-ic.com/schedules-prices-2027/" target="_blank" rel="noopener">GlobalFoundries 55 nm runs four times in 2027</a>; flash option and eligibility for an Indian company unconfirmed</td></tr>
+<tr><td>Presto Engineering</td><td><a href="https://www.eenewseurope.com/en/addressing-iot-chip-security-with-secure-manufacture-and-test/" target="_blank" rel="noopener">Secure wafer test and key loading on audited sites</a>; a back-end partner only</td></tr>
 <tr><td>GUC, Alchip (TSMC)</td><td>Nothing found on embedded flash</td></tr>
-<tr><td>MosChip, Tessolve, Cyient</td><td>Indian turnkey services; no evidence of embedded-flash work</td></tr>
+<tr><td><a href="https://www.eetimes.com/moschip-completes-28-nm-soc-for-indias-space-center/" target="_blank" rel="noopener">MosChip</a>, Tessolve, <a href="https://www.eetimes.com/cyient-spin-off-eyes-global-asic-market/" target="_blank" rel="noopener">Cyient</a></td><td>Indian turnkey services; no evidence of embedded-flash work</td></tr>
 </table></div>
 <div class="box"><strong>Decision</strong>
 Faraday on UMC is the working baseline. Quote SuperFlash against SONOS, and 55 nm against 40 nm.</div>
 <h3>Three findings that changed earlier assumptions</h3>
 <ul>
-  <li><b>Tata's Dholera fab is not a near-term option.</b> Reports from July 2026 say it starts mostly on 90 nm with commercial production in mid-2028. We found nothing on embedded flash there.</li>
-  <li><b>Flash endurance is lower than assumed.</b> SuperFlash at UMC 55 nm is rated at 100,000 write cycles. We had assumed operators ask for 500,000. The OS usually closes that gap by spreading writes, but it needs checking against a real tender.</li>
+  <li><b>Tata's Dholera fab is not a near-term option.</b> <a href="https://www.trendforce.com/news/2026/07/20/news-tatas-india-fab-reportedly-to-launch-at-90nm-instead-of-28nm-commercial-production-delayed-to-mid-2028/" target="_blank" rel="noopener">Reports from July 2026</a> say it starts mostly on 90 nm with commercial production in mid-2028. We found nothing on embedded flash there.</li>
+  <li><b>Flash endurance is lower than assumed.</b> SuperFlash at UMC 55 nm is <a href="https://www.sst.com/press-releases/sst-qualified-55nm-embeddedsuperflash-memory-platform-and-40nm-license" target="_blank" rel="noopener">rated at 100,000 write cycles</a>. We had assumed operators ask for 500,000. The OS usually closes that gap by spreading writes, but it needs checking against a real tender.</li>
   <li><b>The fab's security audit is unconfirmed.</b> EAL5+ needs the fab site itself to be certified. We did not confirm which UMC fabs are.</li>
 </ul>
 
@@ -270,6 +274,33 @@ Faraday on UMC is the working baseline. Quote SuperFlash against SONOS, and 55 n
 </ol>
 
 
+<div class="step-label">Sources</div>
+<h2 id="refs">References</h2>
+<ol class="refs">
+<li><a href="https://www.publicservicesmap.in/tenders/supply-of-4-0-lakh-128k-re-pluggable-2ff-3ff-4ff--et-2026-bsnl-274054-1" target="_blank" rel="noopener">BSNL Rajasthan, 4 lakh 5G USIM</a></li>
+<li><a href="https://www.publicservicesmap.in/tenders/limited-tender-for-procurement-of-50-thousand-5g--et-2026-bsnl-272825-1" target="_blank" rel="noopener">BSNL Uttarakhand, 50,000 5G USIM</a></li>
+<li><a href="https://www.publicservicesmap.in/tenders/supply-of-2-crore-128k-re-pluggable-5g-nsa-ready--et-2026-bsnl-274843-1" target="_blank" rel="noopener">BSNL national, 2 crore 5G USIM</a></li>
+<li><a href="https://trai.gov.in/sites/default/files/2025-12/English%20Press%20Release%20of%20Telecom%20Subscription%20Data-November-25_English-31.12.2025_1815-sd_0.pdf" target="_blank" rel="noopener">TRAI subscription data, November 2025</a></li>
+<li><a href="https://telecomtalk.info/airtel-crosses-463million-wireless-subscribers-jio-trai/1004280/" target="_blank" rel="noopener">TelecomTalk on TRAI December 2025 data</a></li>
+<li><a href="https://iotbusinessnews.com/?p=54408" target="_blank" rel="noopener">Trusted Connectivity Alliance 2025 shipments</a></li>
+<li><a href="https://pdf.dfcfw.com/pdf/H3_AP202206131571847089_1.pdf" target="_blank" rel="noopener">Soochow Securities report on Unigroup Guoxin</a></li>
+<li><a href="https://www.made-in-china.com/price/usim-card-price.html" target="_blank" rel="noopener">Made-in-China USIM card listings</a></li>
+<li><a href="https://www.outlookbusiness.com/economy-and-policy/govt-plans-older-sim-replacement-to-tackle-chinese-chip-risks-mulls-techno-legal-issues" target="_blank" rel="noopener">Outlook Business on SIM replacement and Chinese chips</a></li>
+<li><a href="https://dotws.cdot.in/sites/default/files/SOP%20for%20Personalisation%20of%20SIM%20cards.pdf?download=1" target="_blank" rel="noopener">DoT procedure for SIM personalisation</a></li>
+<li><a href="https://ddindia.co.in/2026/12/ashwini-vaishnaw-launches-design-pillar-under-semicon-2-0-to-boost-indigenous-chip-development/" target="_blank" rel="noopener">DD India on the Semicon 2.0 design pillar</a></li>
+<li><a href="https://www.trendforce.com/news/2026/07/20/news-tatas-india-fab-reportedly-to-launch-at-90nm-instead-of-28nm-commercial-production-delayed-to-mid-2028/" target="_blank" rel="noopener">TrendForce on Tata's Dholera fab</a></li>
+<li><a href="https://www.sst.com/press-releases/sst-qualified-55nm-embeddedsuperflash-memory-platform-and-40nm-license" target="_blank" rel="noopener">SST and UMC, 55 nm SuperFlash</a></li>
+<li><a href="https://www.microchip.com/en-us/about/news-releases/corporate/globalfoundries-microchip-announce-microchips-28nm-superflash" target="_blank" rel="noopener">GlobalFoundries and Microchip, SuperFlash</a></li>
+<li><a href="https://www.umc.com/en/News/press_release/Content/technology_related/20140714" target="_blank" rel="noopener">UMC licenses Cypress 55 nm SONOS</a></li>
+<li><a href="https://infineon.com/cms/en/product/memories/embedded-flash-ip-solutions" target="_blank" rel="noopener">Infineon embedded flash IP</a></li>
+<li><a href="https://www.design-reuse.com/news/41101/faraday-55nm-eflash-based-asic.html" target="_blank" rel="noopener">Faraday 55 nm eFlash ASIC</a></li>
+<li><a href="https://design-reuse.com/news/54618/faraday-infineon-sonos-eflash-umc-40ulp.html" target="_blank" rel="noopener">Faraday SONOS on UMC 40ULP</a></li>
+<li><a href="https://europractice-ic.com/schedules-prices-2027/" target="_blank" rel="noopener">Europractice 2027 schedule</a></li>
+<li><a href="https://mst-sg.com/news/55nm-mpw-shuttle-options/" target="_blank" rel="noopener">MST on 55 nm shuttle options</a></li>
+<li><a href="https://www.eenewseurope.com/en/addressing-iot-chip-security-with-secure-manufacture-and-test/" target="_blank" rel="noopener">Presto Engineering secure manufacture</a></li>
+<li><a href="https://www.eetimes.com/moschip-completes-28-nm-soc-for-indias-space-center/" target="_blank" rel="noopener">MosChip 28 nm chip for ISRO</a></li>
+<li><a href="https://www.eetimes.com/cyient-spin-off-eyes-global-asic-market/" target="_blank" rel="noopener">Cyient Semiconductors</a></li>
+</ol>
 <footer>
 <p><b>Working documents in this repository</b></p>
 <ul>
@@ -277,7 +308,7 @@ Faraday on UMC is the working baseline. Quote SuperFlash against SONOS, and 55 n
   <li><a href="02-chip-budgets.md">02 · Memory, area and block budgets</a></li>
   <li><a href="03-flash-ip-and-foundry-access.md">03 · Embedded flash IP and foundry access</a></li>
 </ul>
-<p>Sources for every cited figure are listed at the end of documents 01 and 03. Figures marked as estimates come from general industry knowledge and have no source.</p>
+<p>Figures marked as estimates come from general industry knowledge and have no source.</p>
 </footer>
 </main>
 </div>
