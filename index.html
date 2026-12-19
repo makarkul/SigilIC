@@ -4,92 +4,96 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SigilIC: how we got from a ₹12 SIM card to a 0.84 mm² chip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>
-  :root {
-    --bg: #fbfaf7; --fg: #1d1d1b; --muted: #66645e; --rule: #dedbd2;
-    --accent: #9a3b1e; --card: #f2efe8; --est: #7a5a00; --est-bg: #fdf3d0;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #161614; --fg: #e9e6df; --muted: #a09d94; --rule: #34332f;
-      --accent: #e58a66; --card: #201f1c; --est: #f0cf6a; --est-bg: #3a3212;
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--bg); color: var(--fg);
-    font: 18px/1.65 Georgia, "Iowan Old Style", "Times New Roman", serif;
-  }
-  main { max-width: 760px; margin: 0 auto; padding: 56px 22px 96px; }
-  h1, h2, h3, .kicker, .meta, table, .step-label, nav, .box {
-    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-  }
-  .kicker { color: var(--accent); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
-  h1 { font-size: 38px; line-height: 1.15; margin: 10px 0 14px; letter-spacing: -.01em; }
-  .dek { font-size: 21px; color: var(--muted); margin: 0 0 18px; }
-  .meta { font-size: 14px; color: var(--muted); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 10px 0; }
-  h2 { font-size: 26px; line-height: 1.25; margin: 56px 0 8px; }
-  h3 { font-size: 18px; margin: 30px 0 6px; }
-  .step-label { font-size: 13px; color: var(--accent); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-top: 56px; }
-  .step-label + h2 { margin-top: 4px; }
-  p { margin: 14px 0; }
-  a { color: var(--accent); }
-  table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 18px 0; }
-  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
-  th { font-weight: 600; color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
-  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .scroll { overflow-x: auto; }
-  .box { background: var(--card); border-left: 3px solid var(--accent); padding: 14px 18px; margin: 22px 0; font-size: 16px; line-height: 1.55; }
-  .box strong { display: block; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
-  .est { background: var(--est-bg); color: var(--est); font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 3px; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
-  nav ol { padding-left: 20px; font-size: 15px; color: var(--muted); }
-  nav a { text-decoration: none; }
-  .timeline { list-style: none; padding: 0; margin: 20px 0; border-left: 2px solid var(--rule); }
-  .timeline li { padding: 0 0 16px 18px; position: relative; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.5; }
-  .timeline li::before { content: ""; position: absolute; left: -6px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
-  .timeline b { display: block; }
-  footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--rule); font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 14px; color: var(--muted); }
-  footer li { margin: 3px 0; }
+:root{--ink:#0f1b2d;--muted:#4a5567;--line:#c9d1dc;--soft:#e1e6ed;--tint:#f2f5f9;--accent:#1d4ed8;--hi:#e8eefc;
+--sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:1120px;margin:0 auto;padding:48px 40px 96px}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:12px;font:13px var(--mono);color:var(--muted);text-transform:uppercase}
+h1{margin:36px 0 12px;font-size:44px;line-height:1.12;font-weight:700;letter-spacing:-.02em;max-width:860px}
+.dek{margin:0 0 32px;font-size:19px;color:var(--muted);max-width:760px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);margin-bottom:20px}
+.stats div{padding:18px 20px;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats small{display:block;font:12px var(--mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.stats b{display:block;font:600 34px/1.3 var(--mono);margin-top:4px}
+.stats span{font-size:14px;color:var(--muted)}
+.cols{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start;margin-top:44px}
+.rail{flex:1 1 250px;min-width:0}
+@media (min-width:1000px){.rail{position:sticky;top:24px}}
+.rail h4{margin:0 0 12px;font:12px var(--mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-weight:400}
+.rail nav{border-top:1px solid var(--line)}
+.rail a{display:flex;gap:12px;padding:10px 12px;margin:0 -12px;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink);text-decoration:none}
+.rail a span{font-family:var(--mono);color:var(--muted);min-width:20px}
+.rail a:hover{background:var(--tint)}
+.rail a.on{background:var(--hi);font-weight:600}
+.rail a.on span{color:var(--accent)}
+.main{flex:999 1 560px;min-width:0}
+.step-label{font:600 13px var(--mono);color:var(--accent);letter-spacing:.06em;text-transform:uppercase;margin-top:64px;padding-top:28px;border-top:1px solid var(--line)}
+.main>.step-label:first-child{margin-top:0;padding-top:0;border-top:0}
+h2{margin:4px 0 14px;font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.01em;scroll-margin-top:24px}
+h3{margin:30px 0 8px;font-size:18px;font-weight:600}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin:5px 0}
+a{color:var(--accent)}
+.scroll{overflow-x:auto;margin:20px 0 22px}
+table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);font-size:14px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--soft);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{background:var(--tint);border-bottom:1px solid var(--line);font:500 12px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+td.num,th.num{text-align:right;white-space:nowrap}
+td.num{font-family:var(--mono)}
+.box{border:1px solid var(--ink);padding:18px 22px;margin:24px 0;font-size:17px;font-weight:500;line-height:1.5}
+.box strong{display:block;font:600 12px var(--mono);letter-spacing:.08em;color:var(--accent);text-transform:uppercase;margin-bottom:6px}
+.box.note{border-color:var(--line);background:var(--tint);font-size:15px;font-weight:400;margin:0}
+.box.note strong{color:var(--muted)}
+.est{font:500 11px var(--mono);color:#7a4b00;background:#fdf0cc;padding:1px 6px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+footer{margin-top:64px;padding-top:20px;border-top:2px solid var(--ink);font-size:14px;color:var(--muted)}
+footer b{font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+@media (max-width:820px){.wrap{padding:32px 20px 64px}h1{font-size:32px}.stats{grid-template-columns:1fr}.stats div{border-right:0;border-bottom:1px solid var(--line)}.stats div:last-child{border-bottom:0}.cols{gap:32px}}
 </style>
 </head>
 <body>
-<main>
+<div class="wrap">
 
-<div class="kicker">SigilIC planning memo</div>
+<div class="bar"><div>SigilIC / Planning memo 01</div><div>19 Dec 2026 · Status: planning</div></div>
+
 <h1>How we got from a ₹12 SIM card to a 0.84 mm² chip</h1>
 <p class="dek">A record of the first planning session for an Indian SIM card chip: what we asked, what we found, and why each choice was made in the order it was.</p>
-<div class="meta">19 December 2026 · Planning stage, nothing designed yet · Exchange rate assumed ₹90 = US$1</div>
 
-<div class="box"><strong>Read this first</strong>
-Many numbers in this memo are estimates, marked <span class="est">est.</span> We found no published price for SIM chips or for what private operators pay for cards, and no foundry data for area. The reasoning holds only as far as those estimates do. The last section lists what has to be verified.</div>
+<div class="stats">
+<div><small>Target price</small><b>₹6</b><span>per die, about $0.07</span></div>
+<div><small>Silicon budget</small><b>0.84 mm²</b><span>usable area per die</span></div>
+<div><small>Process</small><b>55 nm</b><span>embedded flash, 300 mm</span></div>
+</div>
 
+<div class="box note"><strong>Read this first</strong>
+Many numbers in this memo are estimates, marked <span class="est">est.</span> We found no published price for SIM chips or for what private operators pay for cards, and no foundry data for area. The reasoning holds only as far as those estimates do. The last section lists what has to be verified. Exchange rate assumed: ₹90 = US$1.</div>
+
+<div class="cols">
+<aside class="rail">
+<h4>Decision chain</h4>
 <nav>
-<ol>
-  <li><a href="#s0">The chain of decisions at a glance</a></li>
-  <li><a href="#s1">Start from the price, not the chip</a></li>
-  <li><a href="#s2">The market is big in units and small in rupees</a></li>
-  <li><a href="#s3">What the price forces on the silicon</a></li>
-  <li><a href="#s4">Choosing the product tier</a></li>
-  <li><a href="#s5">Why the budget lands on 55 nm</a></li>
-  <li><a href="#s6">The objection: why not 180 or 130 nm?</a></li>
-  <li><a href="#s7">The second objection: nobody will sell us a PDK</a></li>
-  <li><a href="#s8">Who actually provides the flash, and who can get us in</a></li>
-  <li><a href="#s9">Where things stand</a></li>
-</ol>
+<a href="#s1"><span>01</span>Price point: ₹6 per die</a>
+<a href="#s2"><span>02</span>Market: big in units, small in rupees</a>
+<a href="#s3"><span>03</span>Silicon budget: 0.84 mm²</a>
+<a href="#s4"><span>04</span>Tier: Java Card 5G SIM</a>
+<a href="#s5"><span>05</span>Process: 55 nm embedded flash</a>
+<a href="#s6"><span>06</span>Older nodes rejected</a>
+<a href="#s7"><span>07</span>Access through an intermediary</a>
+<a href="#s8"><span>08</span>Route: Faraday on UMC</a>
+<a href="#s9"><span>→</span>Where things stand</a>
 </nav>
+</aside>
 
-<h2 id="s0">The chain of decisions at a glance</h2>
-<ul class="timeline">
-  <li><b>1. Price point: about ₹6 per die</b>Derived backwards from what a SIM card costs an Indian operator.</li>
-  <li><b>2. Silicon budget: about 0.84 mm²</b>What ₹6 buys after margin, test and scribe lanes.</li>
-  <li><b>3. Tier: Java Card 5G SIM</b>Chosen over a cheaper native SIM and a larger eSIM chip.</li>
-  <li><b>4. Process: 55 nm embedded flash</b>The only node where the chosen tier fits the budget.</li>
-  <li><b>5. Older nodes rejected for production</b>Cheaper wafers, but three to four times the cost per die.</li>
-  <li><b>6. Access through an intermediary</b>A first-time chip maker reaches 55 nm via a turnkey house, at a cost to margin.</li>
-  <li><b>7. Working route: Faraday on UMC</b>The only turnkey route with embedded flash we could confirm.</li>
-</ul>
-
-<div class="step-label">Step 1</div>
+<main class="main">
+<div class="step-label">Step 01</div>
 <h2 id="s1">Start from the price, not the chip</h2>
 <p>The brief was to begin with requirements and, in parallel, find the price at which the chip makes sense. A SIM chip is a commodity sold into a card that operators hand out free, so the price was treated as the first requirement and everything else as a consequence of it.</p>
 <p>Private operators do not publish what they pay. The only public figures are BSNL tenders from 2026.</p>
@@ -113,7 +117,7 @@ Many numbers in this memo are estimates, marked <span class="est">est.</span> We
 Target ₹6 per die, about $0.07. Floor about ₹4 to ₹5, where Chinese suppliers are believed to sell. Ceiling about ₹9, reachable only if buyers pay a premium for a trusted source.</div>
 <p>Supporting evidence that the price really is this low: Samsung left the SIM chip market in 2020; China's Tongxin ships over a billion SIM chips a year at a smart-card gross margin that averaged about 26% from 2017 to 2021; and blank programmable SIM cards are listed at $0.10 each, card included.</p>
 
-<div class="step-label">Step 2</div>
+<div class="step-label">Step 02</div>
 <h2 id="s2">The market is big in units and small in rupees</h2>
 <p>India has about 1.2 billion mobile subscriptions. Monthly churn runs from 1.8% at Jio to around 2.9% at the high end, and about 16 million numbers are ported a month. From that we estimated <b>350 to 450 million physical SIMs a year</b> <span class="est">est.</span>, roughly a tenth of the 3.5 billion shipped worldwide in 2025.</p>
 <div class="scroll"><table>
@@ -132,7 +136,7 @@ Target ₹6 per die, about $0.07. Floor about ₹4 to ₹5, where Chinese suppli
 </ul>
 <p>Physical SIM volume is flat to falling as eSIM grows (605 million eSIMs shipped in 2025, up 18%), so the platform should be able to stretch to eSIM later.</p>
 
-<div class="step-label">Step 3</div>
+<div class="step-label">Step 03</div>
 <h2 id="s3">What the price forces on the silicon</h2>
 <p>Working down from $0.07:</p>
 <div class="scroll"><table>
@@ -144,7 +148,7 @@ Target ₹6 per die, about $0.07. Floor about ₹4 to ₹5, where Chinese suppli
 </table></div>
 <p>At an estimated $2,800 for a 300 mm embedded-flash wafer, $0.040 means about 70,000 good dies per wafer. That is a die of about 0.95 mm² including the saw lanes, or <b>0.84 mm² of usable silicon</b>. This one number drives everything after it.</p>
 
-<div class="step-label">Step 4</div>
+<div class="step-label">Step 04</div>
 <h2 id="s4">Choosing the product tier</h2>
 <p>Three kinds of chip were on the table.</p>
 <div class="scroll"><table>
@@ -157,7 +161,7 @@ Target ₹6 per die, about $0.07. Floor about ₹4 to ₹5, where Chinese suppli
 Java Card 5G SIM. It matches current demand and sets a platform that can grow toward eSIM.</div>
 <p>That fixed the functional baseline: the standard SIM electrical interface; USIM and ISIM applications; Milenage and TUAK authentication; on-card concealment of the subscriber identity for 5G; over-the-air management; Java Card with GlobalPlatform; and hardware security to Common Criteria EAL5+.</p>
 
-<div class="step-label">Step 5</div>
+<div class="step-label">Step 05</div>
 <h2 id="s5">Why the budget lands on 55 nm</h2>
 <p>With the tier fixed, memory could be sized. The operating system needs an estimated 220 to 270 KB, and operators ask for 128 KB of their own space. That gives <b>384 KB of flash</b> and 16 KB of RAM.</p>
 <p>The area budget on 55 nm embedded flash, all estimated:</p>
@@ -181,7 +185,7 @@ Java Card 5G SIM. It matches current demand and sets a platform that can grow to
 <div class="box"><strong>Decision</strong>
 55 nm embedded flash on 300 mm wafers is the working baseline. 40 nm stays open as a way to recover slack.</div>
 
-<div class="step-label">Step 6</div>
+<div class="step-label">Step 06</div>
 <h2 id="s6">The objection: why not 180 or 130 nm?</h2>
 <p>The question was fair: older wafers are much cheaper, so an older node might relieve the price pressure. We ran the numbers.</p>
 <div class="scroll"><table>
@@ -195,7 +199,7 @@ Java Card 5G SIM. It matches current demand and sets a platform that can grow to
 <div class="box"><strong>Decision</strong>
 No older node for production. A 180 nm or 130 nm shuttle run remains useful as a proving chip for the processor, the elliptic-curve engine and the side-channel defences.</div>
 
-<div class="step-label">Step 7</div>
+<div class="step-label">Step 07</div>
 <h2 id="s7">The second objection: nobody will sell us a PDK</h2>
 <p>The next concern was practical. Process design kits are expensive, and large foundries do not take on first-time chip makers.</p>
 <p>Two parts of that needed separating. The design kit itself is normally free under a confidentiality agreement; the real costs are design tools, masks and the embedded flash licence. And while foundries do turn small newcomers away, they rarely refuse a known intermediary bringing the same design.</p>
@@ -211,7 +215,7 @@ No older node for production. A 180 nm or 130 nm shuttle run remains useful as a
 <div class="box"><strong>Decision</strong>
 Plan in two stages. First a proving chip on an accessible 180 nm line. Then the product on 55 nm through a turnkey house. The cost is roughly a year and a second tape-out.</div>
 
-<div class="step-label">Step 8</div>
+<div class="step-label">Step 08</div>
 <h2 id="s8">Who actually provides the flash, and who can get us in</h2>
 <p>Outside China, two companies license embedded flash at this node.</p>
 <div class="scroll"><table>
@@ -238,6 +242,7 @@ Faraday on UMC is the working baseline. Quote SuperFlash against SONOS, and 55 n
   <li><b>The fab's security audit is unconfirmed.</b> EAL5+ needs the fab site itself to be certified. We did not confirm which UMC fabs are.</li>
 </ul>
 
+<div class="step-label">Summary</div>
 <h2 id="s9">Where things stand</h2>
 <div class="scroll"><table>
 <tr><th>Settled for now</th><th>Value</th></tr>
@@ -264,6 +269,7 @@ Faraday on UMC is the working baseline. Quote SuperFlash against SONOS, and 55 n
   <li>A BSNL tender's technical specification, for endurance and memory wording.</li>
 </ol>
 
+
 <footer>
 <p><b>Working documents in this repository</b></p>
 <ul>
@@ -273,7 +279,15 @@ Faraday on UMC is the working baseline. Quote SuperFlash against SONOS, and 55 n
 </ul>
 <p>Sources for every cited figure are listed at the end of documents 01 and 03. Figures marked as estimates come from general industry knowledge and have no source.</p>
 </footer>
-
 </main>
+</div>
+
+</div>
+<script>
+const links=[...document.querySelectorAll('.rail a')];
+const heads=links.map(a=>document.querySelector(a.getAttribute('href')));
+function mark(){let i=0;heads.forEach((h,k)=>{if(h.getBoundingClientRect().top<140)i=k});links.forEach((a,k)=>a.classList.toggle('on',k===i))}
+addEventListener('scroll',mark,{passive:true});mark();
+</script>
 </body>
 </html>
