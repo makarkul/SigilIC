@@ -58,7 +58,7 @@ The 100,000-cycle figure is below the 500,000 cycles I assumed operators ask for
 - [GlobalFoundries and Microchip, 28 nm SuperFlash](https://www.microchip.com/en-us/about/news-releases/corporate/globalfoundries-microchip-announce-microchips-28nm-superflash)
 - [UMC 40 nm SST embedded flash](https://design-reuse.com/news/43300/umc-40nm-sst-embedded-flash-process.html)
 - [UMC licenses Cypress 55 nm SONOS](https://www.umc.com/en/News/press_release/Content/technology_related/20140714)
-- [Infineon embedded flash IP](https://infineon.com/cms/en/product/memories/embedded-flash-ip-solutions)
+- [Infineon embedded flash IP](https://www.infineon.com/products/memories/embedded-flash-ip-solutions)
 - [Faraday 55 nm eFlash ASIC solution](https://www.design-reuse.com/news/41101/faraday-55nm-eflash-based-asic.html)
 - [Faraday SONOS eFlash platform on UMC 40uLP](https://businesswire.com/news/home/20221213005014/en/Faraday-Unveils-SONOS-eFlash-Platform-with-Infineon-on-UMC-40uLP)
 - [Faraday, SONOS qualified on UMC 40ULP](https://design-reuse.com/news/54618/faraday-infineon-sonos-eflash-umc-40ulp.html)

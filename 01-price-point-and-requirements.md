@@ -155,15 +155,15 @@ Consequences:
 
 ## Sources
 
-- [BSNL Rajasthan tender, 4 lakh 5G NSA USIM](https://www.publicservicesmap.in/tenders/supply-of-4-0-lakh-128k-re-pluggable-2ff-3ff-4ff--et-2026-bsnl-274054-1)
-- [BSNL limited tender, 50,000 5G USIM](https://www.publicservicesmap.in/tenders/limited-tender-for-procurement-of-50-thousand-5g--et-2026-bsnl-272825-1)
-- [BSNL tender, 2 crore 5G NSA USIM](https://www.publicservicesmap.in/tenders/supply-of-2-crore-128k-re-pluggable-5g-nsa-ready--et-2026-bsnl-274843-1)
+- [BSNL Rajasthan tender, 4 lakh 5G NSA USIM](https://etenders.gov.in/eprocure/app), tender ID 2026_BSNL_274054_1, ref. RJCO-23/11(16)/1/2026-TX AND MM
+- [BSNL limited tender, 50,000 5G USIM](https://etenders.gov.in/eprocure/app), tender ID 2026_BSNL_272825_1
+- [BSNL tender, 2 crore 5G NSA USIM](https://etenders.gov.in/eprocure/app), tender ID 2026_BSNL_274843_1, ref. MM/NWP-GSM/5G-SIM/T-876/2026. The three BSNL links open the Central Public Procurement Portal; search there by tender ID. The aggregator pages first cited (publicservicesmap.in) have gone offline.
 - [Outlook Business on SIM replacement and Chinese chips](https://www.outlookbusiness.com/economy-and-policy/govt-plans-older-sim-replacement-to-tackle-chinese-chip-risks-mulls-techno-legal-issues)
 - [Business Standard, 2013 DoT proposal on indigenous SIM chips](https://www.business-standard.com/article/companies/sim-cards-to-be-manufactured-with-indegenous-chips-113012700035_1.html)
 - [DoT SOP for personalisation of SIM cards](https://dotws.cdot.in/sites/default/files/SOP%20for%20Personalisation%20of%20SIM%20cards.pdf?download=1)
 - [ABI Research, smart card shipments](https://www.abiresearch.com/press/smart-card-shipments-to-reach-8.46-billion-by-2030-as-esim-transition-reshapes-sim-and-new-issuance-strategies-redefine-the-payment-card-markets)
 - [TCA 2025 shipment figures, IoT Business News](https://iotbusinessnews.com/?p=54408)
-- [TRAI subscription data, November 2025](https://trai.gov.in/sites/default/files/2025-12/English%20Press%20Release%20of%20Telecom%20Subscription%20Data-November-25_English-31.12.2025_1815-sd_0.pdf)
+- [TRAI subscription data, November 2025](https://trai.gov.in/sites/default/files/2025-12/English%20Press%20Release%20of%20Telecom%20Subscription%20Data-November-25_English-31.12.2025_1815-sd_0.pdf) ([saved copy](sources/trai-telecom-subscription-data-2025-11.pdf))
 - [TelecomTalk, TRAI December 2025 data](https://telecomtalk.info/airtel-crosses-463million-wireless-subscribers-jio-trai/1004280/)
 - [Unigroup Guoxin research report, Soochow Securities](https://pdf.dfcfw.com/pdf/H3_AP202206131571847089_1.pdf)
 - [Dataintelo SIM card market report](https://dataintelo.com/report/sim-card-market)
